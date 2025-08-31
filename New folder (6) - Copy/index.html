@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Node Image Editor</title>
+  <!-- Link to the CSS file (save as styles.css) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Node Image Editor</div>
+    <div class="controls">
+      <button id="addImage">+ Image</button>
+      <button id="addColor">+ Color</button>
+      <button id="addOpacity">+ Opacity</button>
+      <button id="addBlend">+ Blend</button>
+      <button id="addBlur">+ Blur</button>
+      <button id="addOutput">+ Output</button>
+      <label class="sep"></label>
+      <button id="saveGraph">Save</button>
+      <input type="file" id="loadGraph" accept="application/json" />
+      <label class="hint">Tip: Drop image on editor to add an Image node</label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="preview-pane">
+      <canvas id="preview" width="768" height="512"></canvas>
+      <div class="preview-tools">
+        <label>W <input id="w" type="number" min="16" max="4096" step="1" value="768"></label>
+        <label>H <input id="h" type="number" min="16" max="4096" step="1" value="512"></label>
+        <button id="fit">Fit to Image</button>
+        <button id="download">Download PNG</button>
+      </div>
+    </section>
+
+    <section class="graph-pane" id="graphContainer">
+      <svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="nodes"></div>
+    </section>
+  </main>
+
+  <template id="nodeTemplate">
+    <div class="node">
+      <div class="node-header"><span class="node-title"></span></div>
+      <div class="node-io">
+        <div class="inputs"></div>
+        <div class="outputs"></div>
+      </div>
+      <div class="node-body"></div>
+    </div>
+  </template>
+
+  <!-- Hidden file input used by Image nodes -->
+  <input id="fileHidden" type="file" accept="image/*" style="display:none" />
+
+  <!-- Link to the JS file (save as app.js) -->
+  <script src="app.js"></script>
+</body>
+</html>

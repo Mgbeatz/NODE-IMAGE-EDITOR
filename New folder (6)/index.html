@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebGL Node Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toolbar">
+  <button id="addImage">Image</button>
+  <button id="addColor">Color</button>
+  <button id="addOpacity">Opacity</button>
+  <button id="addBlend">Blend</button>
+  <button id="addBlur">Blur</button>
+  <button id="addOutput">Output</button>
+  <input type="file" id="fileHidden" style="display:none">
+</div>
+
+<div id="graphContainer">
+  <canvas id="preview"></canvas>
+  <svg id="wires"></svg>
+  <div id="nodes"></div>
+</div>
+
+<template id="nodeTemplate">
+  <div class="node">
+    <div class="node-header"><span class="node-title">Node</span></div>
+    <div class="node-body"></div>
+    <div class="inputs"></div>
+    <div class="outputs"></div>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

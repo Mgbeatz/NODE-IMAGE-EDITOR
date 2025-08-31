@@ -1,0 +1,122 @@
+/* --- General Body & Toolbar --- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #1e1e1e;
+  color: #fff;
+  overflow: hidden;
+}
+
+#toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: #222;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  z-index: 1000;
+}
+
+#toolbar button {
+  margin-right: 8px;
+  background: #333;
+  border: none;
+  color: #fff;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+#toolbar button:hover {
+  background: #555;
+}
+
+/* --- Graph Container --- */
+#graphContainer {
+  position: absolute;
+  top: 40px; /* below toolbar */
+  left: 0;
+  width: 100%;
+  height: calc(100% - 40px);
+  background: #181818;
+  overflow: hidden;
+}
+
+/* --- WebGL Canvas --- */
+#preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  z-index: 0;
+}
+
+/* --- SVG wires --- */
+#wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Nodes --- */
+.node {
+  position: absolute;
+  width: 180px;
+  background: #2c2c2c;
+  border: 2px solid #444;
+  border-radius: 6px;
+  cursor: move;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.node-header {
+  background: #333;
+  padding: 6px 8px;
+  border-bottom: 1px solid #444;
+  font-weight: bold;
+  cursor: move;
+}
+
+.node-body {
+  padding: 6px 8px;
+}
+
+.inputs, .outputs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4px;
+}
+
+.port {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin: 4px;
+  background: #777;
+  cursor: pointer;
+}
+
+.port:hover {
+  background: #0af;
+}
+
+/* --- Inputs and Outputs --- */
+.inputs {
+  justify-content: flex-start;
+}
+
+.outputs {
+  justify-content: flex-end;
+}

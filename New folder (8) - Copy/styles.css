@@ -1,0 +1,177 @@
+:root {
+  --bg: #0f1220;
+  --panel: #161a2e;
+  --muted: #2a2f4a;
+  --text: #e9ecff;
+  --accent: #7c9cff;
+
+  --node: #1a1f39;
+  --node-header: #20264a;
+  --ok: #64e585;
+  --warn: #ffcf64;
+  --danger: #ff7a7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, Segoe UI, Roboto, Arial;
+}
+
+button, input, select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--muted);
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.25), transparent);
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls .sep {
+  width: 1px;
+  height: 22px;
+  background: var(--muted);
+  display: inline-block;
+  margin: 0 8px;
+}
+
+.hint {
+  opacity: .7;
+  font-size: 12px;
+}
+
+/* Main layout */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8px;
+  height: calc(100vh - 56px);
+}
+
+/* Preview panel */
+.preview-pane {
+  background: var(--panel);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-pane canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: black;
+}
+
+.preview-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Graph pane */
+.graph-pane {
+  position: relative;
+  background: var(--node-header);
+  overflow: auto;
+}
+
+#wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#nodes {
+  position: relative;
+  z-index: 1;
+}
+
+/* Nodes */
+.node {
+  position: absolute;
+  background: var(--node);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  min-width: 140px;
+  color: var(--text);
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+.node-header {
+  background: var(--node-header);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 10px 10px 0 0;
+  font-weight: bold;
+  cursor: grab;
+}
+
+.node-io {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px;
+}
+
+.node-io .inputs,
+.node-io .outputs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.node-io .inputs div,
+.node-io .outputs div {
+  background: var(--panel);
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  cursor: crosshair;
+}
+
+.node-body {
+  padding: 6px;
+}
